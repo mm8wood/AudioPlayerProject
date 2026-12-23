@@ -2,15 +2,19 @@
 #include <fmod.hpp>
 #include <fmod_errors.h>
 
+// fmod error check function def and macro
+void ERRCHECK_fn(FMOD_RESULT result, const char* file, int line);
+#define ERRCHECK(_result) ERRCHECK_fn(_result, __FILE__, __LINE__)
+
 class AudioManager
 {
 private:
-	AudioManager() = default;
-	~AudioManager() = default;
 	const int MAX_CHANNELS = 512;
 
 public:
 	// singleton for the audiomanager (making it so there is only ever 1 AudioManager)
+	AudioManager() = default;
+	~AudioManager() = default;
 	static AudioManager& Get()
 	{
 		static AudioManager instance;
@@ -22,7 +26,7 @@ public:
 	// func to initialize the fmodSystem variable
 	void InitializeSystem();
 
-	void PlaySound();
+	void PlayOneShot(const char* path);
 
 	// updates FMOD system; called once per frame
 	void FMODUpdate();
