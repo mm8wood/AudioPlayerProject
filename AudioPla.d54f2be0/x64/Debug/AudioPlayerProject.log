@@ -1,10 +1,11 @@
 ﻿  AudioManager.cpp
-C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\span(12): warning STL4038: The contents of <span> are available only with C++20 or later.
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(32,16): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(57,51): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(57,51): warning C4267:         with
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(57,51): warning C4267:         [
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(57,51): warning C4267:             _Ty=int
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(57,51): warning C4267:         ]
-C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(66,22): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(30,16): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(56,64): warning C4267: 'argument': conversion from 'size_t' to '_Ty', possible loss of data
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(56,64): warning C4267:         with
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(56,64): warning C4267:         [
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(56,64): warning C4267:             _Ty=int
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(56,64): warning C4267:         ]
+C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\AudioManager.cpp(63,22): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  AudioPlayerProject.cpp
+  Generating Code...
   AudioPlayerProject.vcxproj -> C:\Users\tw802\Desktop\c++ games\AudioPlayerProject\x64\Debug\AudioPlayerProject.exe

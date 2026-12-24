@@ -12,6 +12,7 @@ Game code is from https://www.geeksforgeeks.org/cpp/snake-code-cpp/
 #include <windows.h>
 #include <random>
 #include "AudioManager.hpp"
+#include <array>
 using namespace std;
 
 // height and width of the boundary
@@ -149,11 +150,8 @@ void UpdateGame()
         fruitCordY = rand() % height;
         snakeTailLen++;
 
-        // TODO: Make it so you don't have to calculate size of array oustide of the PlayOneShot function
-        // maybe use std string and only convert to const char* right before createSound? IDK
-        const char* sounds[] = {"Assets/Sounds/note.mp3","Assets/Sounds/crunch.mp3"};
-        size_t length = sizeof(sounds) / sizeof(sounds[0]);
-        audioManager.PlayOneShot(sounds,12, length);
+        std::array<string, 2> sounds = {"Assets/Sounds/note.mp3","Assets/Sounds/crunch.mp3"};
+        audioManager.PlayOneShot(sounds,12);
     }
 }
 

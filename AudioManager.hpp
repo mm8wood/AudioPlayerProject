@@ -2,8 +2,7 @@
 #include <fmod.hpp>
 #include <fmod_errors.h>
 #include <random>
-
-using namespace std;
+#include <span>
 
 // fmod error check function def and macro
 void ERRCHECK_fn(FMOD_RESULT result, const char* file, int line);
@@ -32,7 +31,7 @@ public:
 	// func to initialize the fmodSystem variable
 	void InitializeSystem();
 
-	void PlayOneShot(const char* soundfile_paths[], float randPitchShift, size_t numSounds);
+	void PlayOneShot(std::span<std::string> soundfile_paths, float randPitchShift);
 
 	// updates FMOD system; called once per frame
 	void FMODUpdate();

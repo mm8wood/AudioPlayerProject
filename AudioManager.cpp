@@ -8,9 +8,7 @@
 #include <windows.h>
 #include <string>
 #include <span>
-
-
-using namespace std;
+#include <array>
 
 // IDK if this is needed
 FMOD::System* AudioManager::fmodSystem = nullptr;
@@ -41,21 +39,22 @@ void AudioManager::InitializeSystem()
 	ERRCHECK(fmodSystem->init(MAX_CHANNELS, FMOD_INIT_NORMAL, 0));
 }
 
-void AudioManager::PlayOneShot(const char* soundfile_paths[], float randPitchShift = 0, size_t numSounds = 1)
+
+void AudioManager::PlayOneShot(std::span<std::string> soundfile_paths, float randPitchShift = 0)
 {
 	// TODO: make it so that the same sound can't play twice in a row
 	const char* sound_path;
 	float randSemitones = 0;
 	float freq;
 
-	if (numSounds == 1)
+	if (soundfile_paths.size() == 1)
 	{
-		sound_path = soundfile_paths[0];
+		sound_path = soundfile_paths[0].c_str();
 	}
 	else
 	{
-		std::uniform_int_distribution<> dis(0, numSounds-1);
-		sound_path = soundfile_paths[dis(gen)];
+		std::uniform_int_distribution<> dis(0, soundfile_paths.size()-1);
+		sound_path = soundfile_paths[dis(gen)].c_str();
 	}
 
 	if (randPitchShift != 0)
