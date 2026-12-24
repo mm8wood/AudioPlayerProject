@@ -10,6 +10,7 @@ Game code is from https://www.geeksforgeeks.org/cpp/snake-code-cpp/
 #include <conio.h>
 #include <iostream>
 #include <windows.h>
+#include <random>
 #include "AudioManager.hpp"
 using namespace std;
 
@@ -36,7 +37,7 @@ snakesDirection sDir;
 bool isGameOver;
 
 // audio
-AudioManager audioManager = AudioManager::Get();
+AudioManager& audioManager = AudioManager::Get();
 
 // Function to initialize game variables
 void GameInit()
@@ -147,6 +148,12 @@ void UpdateGame()
         fruitCordX = rand() % width;
         fruitCordY = rand() % height;
         snakeTailLen++;
+
+        // TODO: Make it so you don't have to calculate size of array oustide of the PlayOneShot function
+        // maybe use std string and only convert to const char* right before createSound? IDK
+        const char* sounds[] = {"Assets/Sounds/note.mp3","Assets/Sounds/crunch.mp3"};
+        size_t length = sizeof(sounds) / sizeof(sounds[0]);
+        audioManager.PlayOneShot(sounds,12, length);
     }
 }
 
@@ -204,14 +211,23 @@ void UserInput()
 // Main function / game looping function
 int main()
 {
+    // random seed init
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    // init audio engine
+    audioManager.InitializeSystem();
+
     string playerName;
     cout << "enter your name: ";
     cin >> playerName;
     int dfc = SetDifficulty();
 
     GameInit();
-    audioManager.InitializeSystem();
-    audioManager.PlayOneShot("Assets/Sounds/tetris-b.mp3");
+
+
+
+    //audioManager.PlayOneShot("Assets/Sounds/tetris-b.mp3");
     while (!isGameOver) {
         GameRender(playerName);
         UserInput();
