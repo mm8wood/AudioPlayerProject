@@ -127,10 +127,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AudioChannel.cpp" />
     <ClCompile Include="AudioManager.cpp" />
     <ClCompile Include="AudioPlayerProject.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AudioChannel.hpp" />
     <ClInclude Include="AudioManager.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

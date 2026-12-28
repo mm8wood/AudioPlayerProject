@@ -32,7 +32,8 @@ public:
 	void InitializeSystem();
 
 	void PlayOneShot(std::span<std::string> soundfile_paths, float randPitchShift);
-
+	FMOD::Channel* PlaySoundNormal(const char* path);
+	void StopSound(FMOD::Channel* channel);
 	// updates FMOD system; called once per frame
 	void FMODUpdate();
 

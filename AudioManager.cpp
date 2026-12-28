@@ -39,7 +39,6 @@ void AudioManager::InitializeSystem()
 	ERRCHECK(fmodSystem->init(MAX_CHANNELS, FMOD_INIT_NORMAL, 0));
 }
 
-
 void AudioManager::PlayOneShot(std::span<std::string> soundfile_paths, float randPitchShift = 0)
 {
 	// TODO: make it so that the same sound can't play twice in a row
@@ -71,6 +70,21 @@ void AudioManager::PlayOneShot(std::span<std::string> soundfile_paths, float ran
 	channel->getFrequency(&freq);
 	channel->setFrequency(PitchShift(freq, randSemitones));
 	//channel->setVolume(0.1f);
+}
+
+FMOD::Channel* AudioManager::PlaySoundNormal(const char* path)
+{
+	FMOD::Sound* sound;
+	FMOD::Channel* channel;
+
+	ERRCHECK(fmodSystem->createSound(path, FMOD_DEFAULT, nullptr, &sound));
+	ERRCHECK(fmodSystem->playSound(sound, nullptr, false, &channel));
+	return channel;
+}
+
+void StopSound(FMOD::Channel* channel)
+{
+	channel->stop();
 }
 
 void AudioManager::FMODUpdate()

@@ -149,7 +149,6 @@ void UpdateGame()
         fruitCordX = rand() % width;
         fruitCordY = rand() % height;
         snakeTailLen++;
-
         std::array<string, 2> sounds = {"Assets/Sounds/note.mp3","Assets/Sounds/crunch.mp3"};
         audioManager.PlayOneShot(sounds,12);
     }
